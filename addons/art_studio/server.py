@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,7 +25,7 @@ from .worker import ArtQueueManager
 
 COMFY_URL = "http://127.0.0.1:8188"
 COMFY_INPUT = Path.home() / "ai/ComfyUI/input"
-DESKTOP_SSH = "todd@192.168.1.236"
+DESKTOP_SSH = os.environ.get("ART_DESKTOP_SSH", "todd@192.168.1.236")
 
 
 def _comfy_post(obj: dict[str, Any]) -> dict[str, Any]:
@@ -158,11 +159,14 @@ def execute_art_item(game_dir: Path, item: dict[str, Any]) -> str:
         import zlib
 
         try:
-            _http_json(
-                f"{LAPTOP_COMFY}/free",
-                {"unload_models": True, "free_memory": True},
+            urllib.request.urlopen(
+                urllib.request.Request(
+                    f"{COMFY_URL}/free",
+                    data=json.dumps({"unload_models": True, "free_memory": True}).encode(),
+                    headers={"Content-Type": "application/json"},
+                ),
                 timeout=10,
-            )
+            ).close()
         except Exception:
             pass
         seed = 100 + (zlib.crc32(aid.encode("utf-8")) % 90000)

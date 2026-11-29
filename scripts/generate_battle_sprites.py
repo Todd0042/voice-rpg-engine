@@ -603,5 +603,24 @@ def main() -> None:
     print(f"[Done] {png_path} | {json_path} | {prev_path}", flush=True)
 
 
+def _gpu_turn(args_list: list[str]):
+    """This computer's GPU turn (Graphical Studio's policy: scheduler or file lock), so sprites and photos never collide."""
+    import contextlib
+
+    if "--dry-run" in args_list or "--only-pack" in args_list or "--batch-missing" in args_list:
+        return contextlib.nullcontext()
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--studio-dir", default=os.path.expanduser("~/storage/graphical-studio"))
+    studio = str(Path(pre.parse_known_args(args_list)[0].studio_dir).resolve())
+    if not (Path(studio) / "extras" / "gpu_policy.py").is_file():
+        return contextlib.nullcontext()
+    if studio not in sys.path:
+        sys.path.insert(0, studio)
+    from extras.gpu_policy import gpu_turn
+
+    return gpu_turn("battle sprites", on_status=lambda m: print(f"[GPU] {m}", flush=True))
+
+
 if __name__ == "__main__":
-    main()
+    with _gpu_turn(sys.argv[1:]):
+        main()
