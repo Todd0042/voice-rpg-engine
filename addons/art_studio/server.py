@@ -25,7 +25,7 @@ from .worker import ArtQueueManager
 
 COMFY_URL = "http://127.0.0.1:8188"
 COMFY_INPUT = Path.home() / "ai/ComfyUI/input"
-DESKTOP_SSH = os.environ.get("ART_DESKTOP_SSH", "todd@192.168.1.236")
+DESKTOP_SSH = os.environ.get("ART_DESKTOP_SSH", "todd@cachyos-desktop.local")
 
 
 def _comfy_post(obj: dict[str, Any]) -> dict[str, Any]:

@@ -29,7 +29,7 @@ Before running **Generate Plan** in Art Studio, your target game repo must alrea
 
 Then open `http://127.0.0.1:8792`:
 - **Left Pane (Laptop Queue):** `FLUX.2 Klein` `4×2` key-pose sheets (`base:<id>`), 24-color Aseprite packing (`sheet:<id>`), and `SDXL` combat backdrops (`bg:<id>`).
-- **Right Pane (Desktop Queue):** `Wan 2.2-14B` `WanFirstLastFrameToVideo` animations (`wan:<id>`) over SSH (`ART_DESKTOP_SSH`, default `todd@192.168.1.236`).
+- **Right Pane (Desktop Queue):** `Wan 2.2-14B` `WanFirstLastFrameToVideo` animations (`wan:<id>`) over SSH (`ART_DESKTOP_SSH`, default `todd@cachyos-desktop.local`).
 - **Controls:** **Generate Plan**, **Pause/Resume Both**, **Pause/Resume Laptop**, **Pause/Resume Desktop**, and click any completed card to preview the generated asset in a new tab.
 
 ## Tests

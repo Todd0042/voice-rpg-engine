@@ -33,7 +33,7 @@ import uuid
 from PIL import Image
 
 GITHUB_ROOT = Path("/home/todd/GitHub")
-DESKTOP_SSH = "todd@192.168.1.236"
+DESKTOP_SSH = "todd@cachyos-desktop.local"
 KLEIN_UNET = "flux-2-klein-4b-Q8_0.gguf"
 KLEIN_TE = "qwen_3_4b.safetensors"
 KLEIN_VAE = "flux2-vae.safetensors"
