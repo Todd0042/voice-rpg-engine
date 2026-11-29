@@ -60,7 +60,7 @@ def _ensure_laptop_comfy() -> None:
         return
     except Exception:
         pass
-    starter = Path.home() / "graphical-studio/start_comfyui.sh"
+    starter = Path.home() / "GitHub/graphical-studio/start_comfyui.sh"
     if not starter.is_file():
         raise RuntimeError(f"ComfyUI starter not found: {starter}")
     subprocess.Popen([str(starter)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -110,7 +110,7 @@ def _rembg_clean(img_bytes: bytes) -> Any:
         session = rembg.new_session("u2net")
         nobg = rembg.remove(img_bytes, session=session)
     except ModuleNotFoundError:
-        venv_py = "/home/todd/graphical-studio/.venv/bin/python"
+        venv_py = "/home/todd/GitHub/graphical-studio/.venv/bin/python"
         env = os.environ.copy()
         env["CUDA_VISIBLE_DEVICES"] = ""
         proc = subprocess.run(
@@ -149,7 +149,7 @@ def execute_art_item(game_dir: Path, item: dict[str, Any]) -> str:
     art_dir.mkdir(parents=True, exist_ok=True)
 
     script_path = Path(__file__).resolve().parents[2] / "scripts/generate_battle_sprites.py"
-    laptop_py = "/home/todd/graphical-studio/.venv/bin/python"
+    laptop_py = "/home/todd/GitHub/graphical-studio/.venv/bin/python"
     work_root = art_dir / "battle_work"
     role = str(item.get("role") or "party")
     cell = int(item.get("cell") or (128 if role == "boss" else 64))
@@ -174,7 +174,7 @@ def execute_art_item(game_dir: Path, item: dict[str, Any]) -> str:
             "--cell", str(cell),
             "--desc", desc,
             "--seed", str(seed),
-            "--studio-dir", str(Path.home() / "graphical-studio"),
+            "--studio-dir", str(Path.home() / "GitHub/graphical-studio"),
             "--work-dir", str(work_root),
             "--only-poses",
         ]

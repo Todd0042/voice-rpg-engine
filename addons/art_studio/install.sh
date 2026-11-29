@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-STUDIO_DIR="${GRAPHICAL_STUDIO_DIR:-$HOME/graphical-studio}"
+STUDIO_DIR="${GRAPHICAL_STUDIO_DIR:-$HOME/GitHub/graphical-studio}"
 VENV_DIR="${ART_STUDIO_VENV:-$REPO_DIR/.venv}"
 CHECK_ONLY=0
 
