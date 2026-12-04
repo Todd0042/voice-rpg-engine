@@ -105,6 +105,11 @@ the "Enemies" voice report adds what's known. Enemies never heal or restore (a d
 | `balanceResonance` | The resonance multiplier fights are balanced at (x1.5: the lower end of the mid range). |
 | `difficulty`, `difficulties` | The preset in play and named presets scaling every story enemy's HP and attack (`normal` is always 1.0). |
 | `enforce` | 1 = `BalanceContractTest` fails the build when a fight is off target; without it the report is still written. |
+| `onDefeat` | What a player does after losing a story fight: `"retry"` (default) or `"pressOn"` (the story carries on with the beaten party, as in a game whose defeat screen says "clock back in"). The simulator plays losses this way. |
+
+Fights are simulated the way the game plays them: each route start to finish, the HP a fight leaves carried into
+the next one after the story's rests (`healPartyOnEnter`) and recruits on the way, and safety margin judged on the
+HP the party walks in with (the report's "hp in" column). A story with no rests snowballs: give it rests.
 
 `BalanceContractTest` plays every story fight on every route (campaign track, department or hero class) with the
 party and spells the story has given them at that point (`BattleSimulator`: the real combat view model on

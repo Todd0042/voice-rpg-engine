@@ -650,7 +650,13 @@ data class BalanceFileDto(
     /** Named presets scaling the enemies: `{ "hard": { "enemyHp": 1.3, "enemyAttack": 1.2 } }`. */
     val difficulties: Map<String, DifficultyDto>? = null,
     /** 1 = the game's fights must meet the balance targets (BalanceContractTest); a report is written either way. */
-    val enforce: Int? = null
+    val enforce: Int? = null,
+    /**
+     * What a player does after losing a story fight: `"retry"` (restart the battle, the default) or `"pressOn"` (the
+     * story carries on with the beaten party, a game whose defeat screen tells you to clock back in). The balance
+     * simulator plays losses this way.
+     */
+    val onDefeat: String? = null
 )
 
 data class DifficultyDto(val enemyHp: Float? = null, val enemyAttack: Float? = null)
@@ -662,7 +668,9 @@ data class BalanceSettings(
     val balanceResonance: Float = 1.5f,
     val difficulty: String = "normal",
     val difficulties: Map<String, DifficultyPreset> = mapOf("normal" to DifficultyPreset()),
-    val enforce: Boolean = false
+    val enforce: Boolean = false,
+    /** A player presses on after a lost fight instead of retrying it (see [BalanceFileDto.onDefeat]). */
+    val pressOnAfterDefeat: Boolean = false
 ) {
     /** The preset called [name] (or the game's own), normal when unknown. */
     fun preset(name: String? = null): DifficultyPreset = difficulties[name ?: difficulty] ?: difficulties["normal"] ?: DifficultyPreset()
@@ -1412,7 +1420,8 @@ class GameContentLoader(private val source: ContentSource) {
                 balanceResonance = (b.balanceResonance ?: 1.5f).coerceIn(1f, 3f),
                 difficulty = b.difficulty?.ifBlank { null } ?: "normal",
                 difficulties = mapOf("normal" to DifficultyPreset()) + presets,
-                enforce = (b.enforce ?: 0) == 1
+                enforce = (b.enforce ?: 0) == 1,
+                pressOnAfterDefeat = b.onDefeat.equals("pressOn", ignoreCase = true)
             )
         } ?: BalanceSettings()
         val affinityMatrixDto = read("combat/affinity_matrix.json", AffinityMatrixFileDto::class.java)
