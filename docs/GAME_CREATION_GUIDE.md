@@ -106,6 +106,7 @@ the "Enemies" voice report adds what's known. Enemies never heal or restore (a d
 | `difficulty`, `difficulties` | The preset in play and named presets scaling every story enemy's HP and attack (`normal` is always 1.0). |
 | `enforce` | 1 = `BalanceContractTest` fails the build when a fight is off target; without it the report is still written. |
 | `onDefeat` | What a player does after losing a story fight: `"retry"` (default) or `"pressOn"` (the story carries on with the beaten party, as in a game whose defeat screen says "clock back in"). The simulator plays losses this way. |
+| `restAfterFight` | A rest after every story fight, won or lost: `"half"` (half of what's missing, the fallen back at half) or `"full"`. For a story where each fight is its own day or shift. The game and the simulator both apply it. |
 
 Fights are simulated the way the game plays them: each route start to finish, the HP a fight leaves carried into
 the next one after the story's rests (`healPartyOnEnter`) and recruits on the way, and safety margin judged on the

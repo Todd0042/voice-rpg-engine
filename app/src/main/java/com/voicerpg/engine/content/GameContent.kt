@@ -656,7 +656,9 @@ data class BalanceFileDto(
      * story carries on with the beaten party, a game whose defeat screen tells you to clock back in). The balance
      * simulator plays losses this way.
      */
-    val onDefeat: String? = null
+    val onDefeat: String? = null,
+    /** A rest the party gets after every story fight, won or lost: `"half"` or `"full"`; none when not given. */
+    val restAfterFight: String? = null
 )
 
 data class DifficultyDto(val enemyHp: Float? = null, val enemyAttack: Float? = null)
@@ -670,7 +672,9 @@ data class BalanceSettings(
     val difficulties: Map<String, DifficultyPreset> = mapOf("normal" to DifficultyPreset()),
     val enforce: Boolean = false,
     /** A player presses on after a lost fight instead of retrying it (see [BalanceFileDto.onDefeat]). */
-    val pressOnAfterDefeat: Boolean = false
+    val pressOnAfterDefeat: Boolean = false,
+    /** The rest after every story fight (`"half"`, `"full"`), or null (see [BalanceFileDto.restAfterFight]). */
+    val restAfterFight: String? = null
 ) {
     /** The preset called [name] (or the game's own), normal when unknown. */
     fun preset(name: String? = null): DifficultyPreset = difficulties[name ?: difficulty] ?: difficulties["normal"] ?: DifficultyPreset()
@@ -1421,7 +1425,8 @@ class GameContentLoader(private val source: ContentSource) {
                 difficulty = b.difficulty?.ifBlank { null } ?: "normal",
                 difficulties = mapOf("normal" to DifficultyPreset()) + presets,
                 enforce = (b.enforce ?: 0) == 1,
-                pressOnAfterDefeat = b.onDefeat.equals("pressOn", ignoreCase = true)
+                pressOnAfterDefeat = b.onDefeat.equals("pressOn", ignoreCase = true),
+                restAfterFight = b.restAfterFight?.lowercase()?.takeIf { it == "half" || it == "full" }
             )
         } ?: BalanceSettings()
         val affinityMatrixDto = read("combat/affinity_matrix.json", AffinityMatrixFileDto::class.java)
